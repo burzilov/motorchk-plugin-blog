@@ -241,6 +241,7 @@ check(count($json('posts.json')) === 13, 'ещё 11 записей');
 check($st === 200 && str_contains($body, 'Привет, мир &lt;script&gt;') && !str_contains($body, 'мир <script>') && str_contains($body, 'Черновик') && str_contains($body, 'Новости'), 'список в админке: экранирование, черновики, рубрика');
 [$st, $body] = $call('GET', '/posts/privet-mir-script');
 check($st === 200 && str_contains($body, '## Подзаголовок') && str_contains($body, 'value="2026-10-01"') && preg_match('/value="php" checked/', $body) === 1, 'редактор существующей записи');
+check(str_contains($body, 'data-mc-confirm="Удалить безвозвратно?"') && str_contains($body, 'data-mc-confirm-danger') && str_contains($body, 'Motorchk.confirm ? true : confirm(this.dataset.mcConfirm)'), 'удаление: окно ядра с откатом к confirm()');
 check($call('GET', '/posts/zzz')[0] === 404 && $call('GET', '/posts/..%2Fx')[0] !== 200, 'нет записи / путь с .. — не открывается');
 
 // ---------------------------------------------------------------- сайт

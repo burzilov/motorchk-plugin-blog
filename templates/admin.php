@@ -58,7 +58,7 @@ $label = static fn(string $field, string $locale) => $a($field) . ($multi ? ' ·
                     <td><?= $e($a($post['published'] ? 'a.published' : 'a.draft')) ?></td>
                     <td class="blog-actions">
                         <a href="<?= $e($plugin->adminUrl('/posts/' . $post['slug'])) ?>"><?= $e($a('a.edit')) ?></a>
-                        <form method="post" action="<?= $e($plugin->adminUrl('/posts/' . $post['slug'] . '/delete')) ?>" onsubmit="return confirm(<?= $e(json_encode($a('a.confirm_delete'), JSON_UNESCAPED_UNICODE)) ?>)">
+                        <form method="post" action="<?= $e($plugin->adminUrl('/posts/' . $post['slug'] . '/delete')) ?>" data-mc-confirm="<?= $e($a('a.confirm_delete')) ?>" data-mc-confirm-ok="<?= $e($a('a.delete')) ?>" data-mc-confirm-cancel="<?= $e($a('a.cancel')) ?>" data-mc-confirm-danger onsubmit="return window.Motorchk &amp;&amp; Motorchk.confirm ? true : confirm(this.dataset.mcConfirm)">
                             <?= $plugin->csrfField() ?>
                             <button type="submit" class="blog-link-danger"><?= $e($a('a.delete')) ?></button>
                         </form>
@@ -122,7 +122,7 @@ $label = static fn(string $field, string $locale) => $a($field) . ($multi ? ' ·
         </div>
     </form>
     <?php if ($editing !== null): ?>
-        <form method="post" action="<?= $e($plugin->adminUrl('/posts/' . $editing . '/delete')) ?>" class="blog-delete" onsubmit="return confirm(<?= $e(json_encode($a('a.confirm_delete'), JSON_UNESCAPED_UNICODE)) ?>)">
+        <form method="post" action="<?= $e($plugin->adminUrl('/posts/' . $editing . '/delete')) ?>" class="blog-delete" data-mc-confirm="<?= $e($a('a.confirm_delete')) ?>" data-mc-confirm-ok="<?= $e($a('a.delete')) ?>" data-mc-confirm-cancel="<?= $e($a('a.cancel')) ?>" data-mc-confirm-danger onsubmit="return window.Motorchk &amp;&amp; Motorchk.confirm ? true : confirm(this.dataset.mcConfirm)">
             <?= $plugin->csrfField() ?>
             <button type="submit" class="blog-btn blog-btn--danger"><?= $e($a('a.delete')) ?></button>
         </form>
@@ -149,7 +149,7 @@ $label = static fn(string $field, string $locale) => $a($field) . ($multi ? ' ·
                         <td><?= (int) ($counts[$slug] ?? 0) ?></td>
                         <td class="blog-actions">
                             <a href="<?= $e($plugin->adminUrl($base . '/' . $slug)) ?>"><?= $e($a('a.edit')) ?></a>
-                            <form method="post" action="<?= $e($plugin->adminUrl($base . '/' . $slug . '/delete')) ?>" onsubmit="return confirm(<?= $e(json_encode($a('a.confirm_delete'), JSON_UNESCAPED_UNICODE)) ?>)">
+                            <form method="post" action="<?= $e($plugin->adminUrl($base . '/' . $slug . '/delete')) ?>" data-mc-confirm="<?= $e($a('a.confirm_delete')) ?>" data-mc-confirm-ok="<?= $e($a('a.delete')) ?>" data-mc-confirm-cancel="<?= $e($a('a.cancel')) ?>" data-mc-confirm-danger onsubmit="return window.Motorchk &amp;&amp; Motorchk.confirm ? true : confirm(this.dataset.mcConfirm)">
                                 <?= $plugin->csrfField() ?>
                                 <button type="submit" class="blog-link-danger"><?= $e($a('a.delete')) ?></button>
                             </form>
